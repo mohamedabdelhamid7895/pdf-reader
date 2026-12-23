@@ -1,0 +1,20 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/apk.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash android/build.sh
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+      - run: gh release create "v1.$GITHUB_RUN_NUMBER" build/pdf-reader.apk --target "$GITHUB_SHA" --title "PDF 1.$GITHUB_RUN_NUMBER" --notes "Android 10 or later."
+        env:
+          GH_TOKEN: ${{ github.token }}
