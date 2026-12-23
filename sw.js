@@ -1,5 +1,5 @@
 // Raise VERSION whenever you change any file, so phones pick up the new copy.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const FILES = ['./', 'pdf.js', 'pdf.worker.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

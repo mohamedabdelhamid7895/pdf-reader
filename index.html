@@ -7,22 +7,25 @@
 <meta name="description" content="افتح PDF وغيّر اسمه وحمّله">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#00a86b">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eafff5);--soft:light-dark(#4d5a54,#a3bdb1);--main:#00a86b;--shelf:light-dark(#ffd6e0,#3b1622);--card:light-dark(#fff,#0c2219);--desk:light-dark(#e9efec,#020b07);--line:light-dark(#cfd9d4,#24443a);--bad:light-dark(#b00030,#ff9db4)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f8,#121316);--card:light-dark(#fff,#1d1f24);--ink:light-dark(#17181c,#f1f1f4);--soft:light-dark(#666a75,#a0a4b0);--line:light-dark(#e4e5ea,#30333b);--main:light-dark(#d63a26,#ff7a63);--on:light-dark(#fff,#2a0b05);--tint:light-dark(#fdebe7,#3a211d);--desk:light-dark(#dfe1e6,#08090a);--lift:0 1px 2px #0000000f,0 6px 20px #00000012}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Alexandria,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
-button{min-height:48px;border:0;border-radius:12px;padding:0 16px;font-weight:600;cursor:pointer;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-button:disabled{opacity:.5}
-.fill{background:var(--main);color:#04140d}
-.edge{border:2px solid var(--line)}
-.sq{width:48px;padding:0;display:grid;place-items:center;flex:none}
-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+button{min-height:48px;border:0;border-radius:14px;padding:0 18px;font-weight:600;cursor:pointer;background:none;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+button:disabled{opacity:.35}
+.fill{background:var(--main);color:var(--on)}
+.edge{background:var(--tint);color:var(--main)}
+.sq{width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;border-radius:50%}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+@media (hover:hover){.sq:hover{background:var(--tint)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -30,58 +33,67 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 <main id="home">
 <style>
-#home{min-height:100vh;display:flex;flex-direction:column}
-#open{border-radius:0;background:var(--main);color:#04140d;min-height:38vh;width:100%;padding:28px 20px;text-align:start;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px}
-#open svg{width:88px;height:88px;stroke-width:1.5}
-#open b{display:block;font-size:40px;font-weight:800;line-height:1.2}
-#open small{font-size:16px;font-weight:400}
-#shelf{background:var(--shelf);flex:1;padding:20px 16px 40px}
-#shelf h2{margin:0 0 12px;font-size:20px;font-weight:800}
-#list{display:grid;gap:12px;max-width:760px}
-.file{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 12px}
-.file .go{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding:0;text-align:start;align-items:center}
-.thumb{width:60px;height:78px;border-radius:4px;background:#fff;color:#00704a;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-.nm{text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.4}
-.meta{font-size:14px;font-weight:400;color:var(--soft)}
-.acts{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-.acts button{flex:1}
-.acts .sq{flex:none;color:var(--bad)}
+#home{min-height:100vh;min-height:100dvh;max-width:680px;margin:auto;padding:28px 16px 112px;display:flex;flex-direction:column}
+#home header{padding:0 4px 20px}
+h1{margin:0;font-size:32px;line-height:1.55;font-weight:700}
+#total{margin:0;color:var(--soft)}
+#install{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:16px;padding:10px 14px;background:var(--tint);color:var(--ink);text-align:start;font-weight:500}
+#install svg{color:var(--main);flex:none}
+#install b{margin-inline-start:auto;color:var(--main);font-weight:600}
+#list{background:var(--card);border-radius:20px;box-shadow:var(--lift)}
+#list:empty{display:none}
+.file{display:flex;align-items:center;padding:4px 14px 4px 8px;position:relative}
+.file+.file::before{content:"";position:absolute;top:0;inset-inline:86px 14px;height:1px;background:var(--line)}
+.go{flex:1;display:flex;align-items:center;gap:16px;padding:10px 0;text-align:start}
+.thumb{flex:none;width:56px;height:74px;border-radius:5px;background:#fff;color:#d63a26;box-shadow:0 0 0 1px #00000014,0 3px 8px #00000024;display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:700}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.nm{text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.4;font-weight:600}
+.meta{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:2px}
+.file .sq{color:var(--soft)}
+.file .sv{color:var(--main)}
+#none{margin:auto;padding:12px 16px 40px;text-align:center;max-width:340px}
+#none svg{width:190px;height:190px;margin:0 auto 20px;stroke:none}
+#none h2{margin:0 0 6px;font-size:22px;line-height:1.35}
+#none p{margin:0;color:var(--soft)}
+#dock{position:fixed;inset-inline:0;bottom:0;padding:24px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}
+#open{pointer-events:auto;width:100%;max-width:648px;min-height:56px;margin:auto;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;font-size:18px;box-shadow:0 8px 24px #d63a2640}
 </style>
-<button id="open">
-<svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M12.5 11v7M9 14.5h7"/></svg>
-<span><b>افتح PDF</b><small>اختار ملف أو أكتر من موبايلك</small></span>
-</button>
-<section id="shelf">
-<button class="edge" id="install" hidden style="width:100%;margin-bottom:20px;background:var(--card)">ثبّت الأبلكيشن على موبايلك</button>
-<h2>ملفاتك</h2>
-<p id="none" style="margin:0">لسه مفيش ملفات. أي PDF تفتحه هيفضل هنا على جهازك.</p>
+<header id="head" hidden><h1>ملفاتي</h1><p id="total"></p></header>
+<button id="install" hidden><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM12 7v6M9.5 11l2.5 2.5 2.5-2.5"/></svg><span>خلّيه أبلكيشن على جهازك</span><b>ثبّت</b></button>
+<div id="none" hidden>
+<svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="92" fill="var(--tint)"/><g transform="rotate(-11 95 100)"><rect x="46" y="42" width="84" height="112" rx="7" fill="#fff" stroke="#00000014"/></g><g transform="rotate(7 95 100)"><path d="M60 38h52l26 26v82a7 7 0 0 1-7 7H60a7 7 0 0 1-7-7V45a7 7 0 0 1 7-7z" fill="#fff" stroke="#00000014"/><path d="M112 38l26 26h-19a7 7 0 0 1-7-7z" fill="#f3b9ae"/><rect x="82" y="76" width="42" height="7" rx="3.5" fill="#d63a26"/><rect x="67" y="93" width="57" height="5" rx="2.5" fill="#d9dbe1"/><rect x="67" y="105" width="57" height="5" rx="2.5" fill="#d9dbe1"/><rect x="88" y="117" width="36" height="5" rx="2.5" fill="#d9dbe1"/></g></svg>
+<h2>افتح أول ملف</h2>
+<p>اقرا الـ PDF، غيّر اسمه، وحمّله. ملفاتك بتفضل على جهازك.</p>
+</div>
 <div id="list"></div>
-</section>
+<div id="dock"><button class="fill" id="open"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>افتح PDF</button></div>
 </main>
 <input id="pick" type="file" accept="application/pdf,.pdf" multiple hidden>
 
 <div id="reader" hidden>
 <style>
-#reader{background:var(--desk);height:100vh;height:100dvh;display:flex;flex-direction:column}
-#bar{background:var(--bg);display:flex;align-items:center;gap:4px;padding:6px}
-#title{flex:1;display:flex;align-items:center;gap:8px;padding:0 8px;text-align:start}
+#reader{background:var(--desk);height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative}
+#bar{background:var(--card);display:flex;align-items:center;gap:4px;padding:6px 8px;box-shadow:0 1px 0 var(--line);z-index:1}
+#title{flex:1;display:flex;align-items:center;gap:8px;padding:0 6px;text-align:start}
 #title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#title svg{width:18px;height:18px;flex:none;color:var(--soft)}
-#pages{flex:1;overflow:auto;padding:8px;direction:ltr}
-.pg{background:#fff;margin:0 auto 8px;overflow:hidden}
+#title svg{width:17px;height:17px;flex:none;color:var(--soft)}
+#save{min-height:42px;border-radius:21px;display:flex;align-items:center;gap:6px;padding:0 16px 0 18px}
+#save svg{width:19px;height:19px}
+#pages{flex:1;overflow:auto;padding:12px 12px 84px;direction:ltr}
+.pg{background:#fff;margin:0 auto 12px;overflow:hidden;border-radius:4px;box-shadow:0 1px 3px #0003}
 .pg canvas{width:100%;height:100%;display:block}
-#foot{background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:4px 8px}
-#count{font-variant-numeric:tabular-nums}
-#msg{margin:auto;padding:24px;text-align:center}
-#lock{margin:auto;padding:20px;width:min(100%,380px);display:grid;gap:12px}
-#lock p{margin:0}
-#lock input,#name{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+#foot{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px;border-radius:28px;background:#1b1c21ed;color:#fff;box-shadow:0 6px 20px #0004}
+#foot .sq:hover{background:#ffffff1f}
+#count{min-width:72px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+#msg{margin:auto;padding:24px;text-align:center;max-width:360px}
+#lock{margin:auto;padding:24px;width:min(100% - 32px,380px);display:grid;gap:12px;background:var(--card);border-radius:20px;box-shadow:var(--lift)}
+#lock p{margin:0;font-weight:600}
+#lock input,#name{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:0 16px}
 </style>
 <div id="bar">
 <button class="sq" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="title" aria-label="غيّر الاسم"><span dir="auto"></span><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>
-<button class="fill" id="save">تحميل</button>
+<button class="fill" id="save"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>تحميل</button>
 </div>
 <div id="msg" role="status">بفتح الملف…</div>
 <form id="lock" hidden>
@@ -90,44 +102,48 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <button class="fill">افتح</button>
 </form>
 <div id="pages" hidden></div>
-<div id="foot" hidden>
+<div id="foot" dir="ltr" hidden>
 <button class="sq" id="out" aria-label="صغّر"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-<span id="count" dir="ltr"></span>
+<span id="count"></span>
 <button class="sq" id="in" aria-label="كبّر"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
 </div>
 </div>
 
 <dialog id="dlg">
 <style>
-dialog{border:0;padding:20px;width:min(calc(100% - 24px),480px);border-radius:18px;background:var(--bg);color:var(--ink);margin-top:12vh}
-dialog::backdrop{background:#0009}
-dialog h2{margin:0 0 12px;font-size:20px}
+dialog{border:0;padding:24px 20px 16px;width:min(100% - 24px,440px);border-radius:24px;background:var(--card);color:var(--ink);margin-top:10vh;box-shadow:0 20px 60px #0005}
+dialog[open]{animation:rise .2s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+dialog::backdrop{background:#0b0c0f8c}
+dialog h2{margin:0 0 14px;font-size:21px;line-height:1.35}
 dialog form{display:grid;gap:10px}
-dialog p{margin:0}
-#toast{position:fixed;inset-inline:16px;bottom:72px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9}
+dialog p{margin:0;color:var(--soft)}
+.row{display:flex;justify-content:space-between}
+.quiet{color:var(--soft);padding:0 8px}
+.danger{color:light-dark(#b3261e,#ffb4ab);padding:0 8px}
+#toast{position:fixed;inset-inline:16px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:light-dark(#17181c,#f1f1f4);color:light-dark(#fff,#17181c);padding:12px 18px;border-radius:14px;z-index:9;box-shadow:0 8px 24px #0003}
 </style>
 <form id="ren">
-<h2>اسم الملف</h2>
+<h2>غيّر اسم الملف</h2>
 <input id="name" dir="auto" maxlength="150" autocomplete="off" enterkeyhint="done" aria-label="اسم الملف الجديد">
-<button class="fill" id="both" type="button">احفظ الاسم وحمّل</button>
+<button class="fill" id="both" type="button">احفظ وحمّل</button>
 <button class="edge">احفظ الاسم بس</button>
-<button type="button" class="close">إلغاء</button>
+<div class="row"><button type="button" class="danger" id="rm">شيل من القائمة</button><button type="button" class="quiet close">إلغاء</button></div>
 </form>
 </dialog>
 <dialog id="del">
 <form method="dialog">
 <h2>تشيل الملف من القائمة؟</h2>
-<p id="delname" dir="auto" class="nm"></p>
-<p>الملف الأصلي على موبايلك مش هيتأثر.</p>
+<p id="delname" dir="auto" class="nm" style="color:var(--ink)"></p>
+<p>الملف الأصلي على جهازك مش هيتأثر.</p>
 <button class="fill" id="yes" type="button">شيله</button>
-<button>إلغاء</button>
+<button class="quiet">إلغاء</button>
 </form>
 </dialog>
 <div id="toast" role="status" hidden></div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
-const FILE_ICON = '<svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5"/></svg>';
 
 /* ---------- storage: IndexedDB, or memory only when it is missing ---------- */
 const files = new Map();
@@ -159,23 +175,57 @@ const clean = s => s.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]/g
 const size = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
 
 /* ---------- list ---------- */
+const many = (n, one, two, few, lots) => n === 1 ? one : n === 2 ? two : n + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? few : lots);
 function draw() {
   const all = [...files.values()].sort((a, b) => b.at - a.at);
   $('none').hidden = all.length > 0;
+  $('head').hidden = !all.length;
+  $('total').textContent = many(all.length, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') + ' على جهازك';
   $('list').replaceChildren(...all.map(f => {
     const el = document.createElement('article');
     el.className = 'file';
-    el.innerHTML = `<button class="go"><span class="thumb">${FILE_ICON}</span><span><span class="nm" dir="auto"></span><span class="meta"></span></span></button>
-      <div class="acts"><button class="edge ren">غيّر الاسم</button><button class="fill sv">تحميل</button><button class="sq rm" aria-label="شيل من القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`;
+    el.innerHTML = `<button class="go"><span class="thumb">PDF</span><span><span class="nm" dir="auto"></span><span class="meta"></span></span></button>
+      <button class="sq ren"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>
+      <button class="sq sv"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>`;
     el.querySelector('.nm').textContent = f.name;
-    el.querySelector('.meta').textContent = size(f.blob.size) + (f.pages ? ' · صفحات: ' + f.pages : '');
+    el.querySelector('.meta').textContent = (f.pages ? many(f.pages, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' · ' : '') + '\u2066' + size(f.blob.size) + '\u2069';
     if (f.thumb) { const i = new Image(); i.alt = ''; i.src = f.thumb; el.querySelector('.thumb').replaceChildren(i); }
     el.querySelector('.go').onclick = () => read(f.id);
     el.querySelector('.ren').onclick = () => rename(f.id);
+    el.querySelector('.ren').ariaLabel = 'غيّر اسم ' + f.name;
     el.querySelector('.sv').onclick = () => save(f.id);
-    el.querySelector('.rm').onclick = () => { $('delname').textContent = f.name; $('yes').onclick = async () => { $('del').close(); await drop(f.id); draw(); }; $('del').showModal(); };
+    el.querySelector('.sv').ariaLabel = 'حمّل ' + f.name;
     return el;
   }));
+}
+$('rm').onclick = () => {
+  const f = files.get(naming);
+  $('dlg').close(); $('delname').textContent = f.name;
+  $('yes').onclick = async () => { $('del').close(); await drop(f.id); if (now === f.id) $('back').click(); else draw(); };
+  $('del').showModal();
+};
+
+/* ---------- first-page previews for files that were not opened yet ---------- */
+let busy = false;
+async function previews() {
+  if (busy) return;
+  busy = true;
+  for (const f of [...files.values()]) {
+    if (f.thumb || f.locked || f.broken || now === f.id) continue;
+    let job;
+    try {
+      job = (await pdf()).getDocument({ data: await f.blob.arrayBuffer(), isEvalSupported: false });
+      job.onPassword = () => { f.locked = true; job.destroy(); };
+      const d = await job.promise, page = await d.getPage(1), v = page.getViewport({ scale: 1 });
+      const view = page.getViewport({ scale: 240 / v.width }), c = document.createElement('canvas');
+      c.width = 240; c.height = Math.min(1200, Math.round(view.height));
+      await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+      f.pages = d.numPages; f.thumb = c.toDataURL('image/jpeg', .8);
+    } catch { if (!f.locked) f.broken = true; }
+    job?.destroy();
+    if (files.has(f.id)) { await put(f); if (!now) draw(); }
+  }
+  busy = false;
 }
 
 /* ---------- open ---------- */
@@ -184,19 +234,22 @@ $('pick').onchange = () => { const picked = [...$('pick').files]; $('pick').valu
 async function take(picked) {
   let last = null, bad = 0, kept = true;
   for (const file of picked) {
-    let blob;
+    let blob, mark = '';
     try {
       const data = await file.arrayBuffer(); // a copy: the phone may withdraw the picked file later
       if (!new TextDecoder('latin1').decode(data.slice(0, 1024)).includes('%PDF-')) { bad++; continue; }
+      mark = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map(b => b.toString(16).padStart(2, '0')).join('');
       blob = new Blob([data], { type: 'application/pdf' });
     } catch { bad++; continue; }
-    last = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), name: clean(file.name) || 'ملف', at: Date.now(), blob };
+    const old = [...files.values()].find(f => f.mark === mark);
+    if (old) { old.at = Date.now(); last = old; kept = await put(old) && kept; continue; } // same file again: keep its new name
+    last = { mark, id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), name: clean(file.name) || 'ملف', at: Date.now(), blob };
     kept = await put(last) && kept;
   }
   draw();
   if (bad) toast(picked.length === 1 ? 'الملف ده مش PDF سليم' : 'فيه ' + bad + ' من الملفات مش PDF سليم');
   else if (!kept) toast('الملف مفتوح، بس مش هيفضل محفوظ بعد ما تقفل');
-  if (last && picked.length === 1) read(last.id);
+  if (last && picked.length === 1) read(last.id); else previews();
 }
 
 /* ---------- rename ---------- */
@@ -218,13 +271,26 @@ document.querySelector('.close').onclick = () => $('dlg').close();
 $('title').onclick = () => rename(now);
 
 /* ---------- download ---------- */
-function save(id) {
-  const f = files.get(id), a = document.createElement('a');
+const phone = window.PdfPhone; // there only inside the Android app (android/MainActivity.java)
+let saving = false;
+async function save(id) {
+  const f = files.get(id);
+  if (phone) {
+    if (saving) return;
+    saving = true;
+    let ok = phone.saveStart(f.name + '.pdf');
+    try { for (let at = 0; ok && at < f.blob.size; at += 786432) ok = phone.savePiece(await base64(f.blob.slice(at, at + 786432))); } catch { ok = false; }
+    ok = phone.saveEnd(ok);
+    saving = false;
+    return toast(ok ? 'اتحفظ في Downloads باسم «' + f.name + '»' : 'التحميل ما كملش. جرّب تاني.');
+  }
+  const a = document.createElement('a');
   a.href = URL.createObjectURL(f.blob); a.download = f.name + '.pdf';
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   toast('بيتحمّل باسم «' + f.name + '»');
 }
+const base64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(b); });
 $('save').onclick = () => save(now);
 
 /* ---------- reader ---------- */
@@ -241,7 +307,7 @@ function shut() {
   run++; eye?.disconnect(); live.clear();
   task?.destroy(); task = doc = now = null;
   $('pages').replaceChildren(); $('pass').value = '';
-  $('reader').hidden = true; $('home').hidden = false; draw();
+  $('reader').hidden = true; $('home').hidden = false; draw(); previews();
 }
 async function read(id) {
   const f = files.get(id), my = ++run;
@@ -281,7 +347,7 @@ async function read(id) {
     $('msg').textContent = 'مش قادر أفتح الملف ده. ممكن يكون تالف، بس لسه تقدر تغيّر اسمه وتحمّله.'; show('msg');
   }
 }
-const widths = () => { for (const el of $('pages').children) el.style.width = zoom * 100 + '%'; };
+const widths = () => { for (const el of $('pages').children) el.style.width = `calc(min(100%, 860px) * ${zoom})`; };
 function blank(el) { live.get(el)?.cancel?.(); live.delete(el); el.replaceChildren(); }
 async function paint(el, my) {
   const mark = {}; live.set(el, mark);
@@ -339,6 +405,22 @@ async function shared() {
   got.length ? await take(got) : toast('الملف ما وصلش. جرّب تشاركه تاني.');
 }
 
+/* ---------- files that the Android app was asked to open ---------- */
+let pulling = false;
+window.fromPhone = async () => {
+  if (!phone || pulling) return;
+  pulling = true;
+  const got = [];
+  for (let name; (name = phone.nextFile());) {
+    const parts = [];
+    let p;
+    while ((p = phone.readPiece()) && p !== '!') parts.push(Uint8Array.from(atob(p), c => c.charCodeAt(0)));
+    got.push(new File(p === '!' ? [] : parts, name));
+  }
+  pulling = false;
+  if (got.length) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (now) shut(); await take(got); }
+};
+
 /* ---------- start ---------- */
 let ask = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false; });
@@ -349,6 +431,8 @@ navigator.storage?.persist?.();
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 await boot();
 await shared();
+await window.fromPhone();
+if (!now) previews();
 </script>
 </body>
 </html>
